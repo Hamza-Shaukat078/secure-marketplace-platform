@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   Marketplace SaaS Design System
+   Clean, modern, light-first with dark mode
+   ============================================ */
+
+@layer base {
+  :root {
+    --bg: 248 250 252;
+    --panel: 255 255 255;
+    --muted: 241 245 249;
+    --fg: 15 23 42;
+    --subtle: 100 116 139;
+    --border: 226 232 240;
+    --ring: 59 130 246;
+
+    --primary: 59 130 246;
+    --primaryFg: 255 255 255;
+    --accent: 14 165 233;
+    --accentFg: 255 255 255;
+    --success: 34 197 94;
+    --successFg: 255 255 255;
+    --warning: 234 179 8;
+    --warningFg: 255 255 255;
+    --danger: 239 68 68;
+    --dangerFg: 255 255 255;
+  }
+
+  .dark {
+    --bg: 15 23 42;
+    --panel: 30 41 59;
+    --muted: 51 65 85;
+    --fg: 241 245 249;
+    --subtle: 148 163 184;
+    --border: 71 85 105;
+    --ring: 96 165 250;
+
+    --primary: 96 165 250;
+    --primaryFg: 15 23 42;
+    --accent: 56 189 248;
+    --accentFg: 15 23 42;
+    --success: 74 222 128;
+    --successFg: 15 23 42;
+    --warning: 250 204 21;
+    --warningFg: 15 23 42;
+    --danger: 248 113 113;
+    --dangerFg: 15 23 42;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    @apply bg-bg text-fg antialiased;
+    font-feature-settings: "cv11", "ss01";
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* ===== Card System ===== */
+  .card {
+    @apply bg-panel rounded-2xl border shadow-sm;
+  }
+
+  .card-header {
+    @apply px-6 pt-6 pb-4 border-b;
+  }
+
+  .card-body {
+    @apply px-6 py-6;
+  }
+
+  .card-elevated {
+    @apply card shadow-lg;
+  }
+
+  .card-interactive {
+    @apply card cursor-pointer transition-all duration-200 hover:shadow-md hover:-translate-y-0.5;
+  }
+
+  /* ===== Button System ===== */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium 
+    transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 
+    disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-primary-fg hover:opacity-90 shadow-sm hover:shadow-md;
+  }
+
+  .btn-secondary {
+    @apply btn bg-muted text-fg hover:bg-slate-200 dark:hover:bg-slate-600;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-subtle hover:bg-muted;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger text-danger-fg hover:opacity-90;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-border bg-transparent text-fg hover:bg-muted;
+  }
+
+  /* ===== Input System ===== */
+  .label {
+    @apply block text-sm font-medium text-subtle mb-1.5;
+  }
+
+  .input {
+    @apply w-full rounded-xl border bg-panel px-4 py-2.5 text-fg placeholder:text-subtle/60 
+    focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all;
+  }
+
+  .input-error {
+    @apply border-danger focus:ring-danger;
+  }
+
+  .help {
+    @apply mt-1.5 text-xs text-subtle;
+  }
+
+  .error {
+    @apply mt-1.5 text-xs text-danger;
+  }
+
+  /* ===== Badge System ===== */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary/10 text-primary;
+  }
+
+  .badge-success {
+    @apply badge bg-success/10 text-success;
+  }
+
+  .badge-warning {
+    @apply badge bg-warning/10 text-warning;
+  }
+
+  .badge-danger {
+    @apply badge bg-danger/10 text-danger;
+  }
+
+  .badge-neutral {
+    @apply badge bg-muted text-subtle;
+  }
+
+  /* ===== Skeleton Loading ===== */
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-muted;
+  }
+
+  /* ===== Table Styles ===== */
+  .table-header {
+    @apply text-left text-xs font-semibold uppercase tracking-wider text-subtle px-4 py-3 bg-muted/50;
+  }
+
+  .table-cell {
+    @apply px-4 py-3 text-sm;
+  }
+
+  .table-row {
+    @apply border-b transition-colors hover:bg-muted/30;
+  }
+
+  /* ===== Stats ===== */
+  .stat-card {
+    @apply card p-6;
+  }
+
+  .stat-value {
+    @apply text-2xl font-bold text-fg;
+  }
+
+  .stat-label {
+    @apply text-sm text-subtle;
+  }
+
+  .stat-change {
+    @apply text-xs font-medium mt-1;
+  }
+
+  .stat-change-positive {
+    @apply stat-change text-success;
+  }
+
+  .stat-change-negative {
+    @apply stat-change text-danger;
+  }
+}
+
+/* ===== Utility Animations ===== */
+@layer utilities {
+  .fade-in {
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
